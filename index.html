@@ -1,27 +1,24 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CriteriaLoop · Yapay zekâ ajanları için açık deneyler</title>
-<meta name="description" content="Kodlama ajanlarının farklı çalışma yöntemlerini aynı görevde karşılaştırın. Ölçümleri ve değerlendirme kararlarını inceleyin.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="brand" href="./"><img src="mark.svg" alt="" width="36" height="36">CriteriaLoop</a><nav><a href="#work">Araştırmalar</a><a href="#install">Kurulum</a><a href="https://github.com/criterialoop/criterialoop">GitHub ↗</a></nav></header>
-<main><section class="hero"><div><small>AÇIK KAYNAK  /  AJAN DEĞERLENDİRME</small>
-<h1>Aynı görev.<br>Farklı yöntemler.<br><em>Ne değişti?</em></h1>
-<p>Kodlama ajanlarının aynı işi nasıl tamamladığını karşılaştırın. Başarıyı, süreyi ve hakem kararlarını birlikte inceleyin.</p>
-<a class="btn" href="#install">Yerel kurulum ↓</a> <a class="plain" href="#work">Çalışmaları gör</a></div>
-<article><small>05 &nbsp; / &nbsp; ÖRNEK SONUÇ</small><h2>SDD ilk değişiklikte harcanan zamanı geri kazandırdı mı?</h2>
-<div class="labels">Toplam süre ortalaması <span>saniye</span></div>
-<div class="labels">Doğrudan <b>66,93</b></div><div class="bar"><i></i></div>
-<div class="labels">SDD <b>108,74</b></div><div class="bar alt"><i></i></div>
-<p>İlk teslimde eklenen 44,60 saniyenin 2,80 saniyesi ilk değişiklikte geri kazanıldı. İki görevde de her iki yöntemin tüm koşuları geçti.</p>
-<footer>2 görev · 16 eşleştirme · 32 koşu</footer></article></section>
-<section id="work"><small>ARAŞTIRMA ARŞİVİ</small><h2>Deneyleri inceleyin</h2>
-<a class="row" href="https://github.com/ayhanblt/spec-driven-development-eval"><b>05</b><span>Önceden yazılan teknik şartname değişiklik süresini kısaltıyor mu?</span>↗</a>
-<a class="row" href="https://github.com/ayhanblt/hooks-guardrails-eval"><b>04</b><span>Otomatik kontroller ajan davranışını nasıl etkiliyor?</span>↗</a>
-<a class="row" href="https://github.com/ayhanblt/context-rules-memory-eval"><b>03</b><span>Bağlam, kurallar ve bellek neyi değiştiriyor?</span>↗</a></section>
-<section id="install"><small>YEREL KURULUM</small><h2>Studio’yu açın</h2><p>Python 3.12+, Git ve uv ile macOS veya Linux üzerinde çalışır. Bu komutlar yerel arayüzü açar. Deney başlatmaz.</p>
-<pre><code>git clone https://github.com/criterialoop/criterialoop.git
-cd criterialoop
-uv sync --locked --extra design
-mkdir -p "$HOME/eval-studies"
-.venv/bin/criterialoop studio --workspace "$HOME/eval-studies" --open</code></pre>
-<nav><a href="https://github.com/criterialoop/criterialoop/blob/main/docs/studio.md">Studio rehberi ↗</a><a href="https://github.com/criterialoop/criterialoop/blob/main/ROADMAP.md">Sürüm planı ↗</a><a href="https://github.com/criterialoop/criterialoop/blob/main/CHANGELOG.md">Sürüm notları ↗</a></nav></section></main></body></html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CriteriaLoop Studio ile kodlama ajanları için araştırma planlayın, vaka seçin ve koşu sayısını hesaplayın.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>CriteriaLoop Studio · Araştırma planlayıcı</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="studio-core.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="workspace.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="mark.svg" alt="" width="33" height="33">CriteriaLoop <span>Studio</span></a>
+<nav><a href="#home">Araştırmalar</a><a href="#cases">Vaka bankası</a><a href="#history">Geçmiş</a><a href="#validation">Simülasyonlar</a><a href="#help">Rehber</a><a href="#settings">Ayarlar</a></nav>
+<a href="#local" class="launch">Yerel Studio ↗</a>
+</div></header>
+<main id="app" class="wrap"></main>
+<footer class="wrap bar"><span id="state" role="status"></span><a href="https://github.com/criterialoop/criterialoop">GitHub ↗</a><a href="https://github.com/criterialoop/criterialoop/blob/main/docs/studio.md">Belgeler ↗</a></footer>
+<dialog><button class="close" aria-label="Kapat" data-act="close">×</button><div id="body"></div></dialog>
+</body></html>

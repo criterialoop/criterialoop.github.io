@@ -1,0 +1,29 @@
+const e = (v) =>
+  String(v ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  )
+const n = (v) => Number(v).toLocaleString("tr-TR")
+const wizardSteps = [
+  ["Araştırma konusu", "Sorunu ve başarı ölçütünü yaz."],
+  ["Vakalar", "Vaka bankasından veya örneklerden görev seç."],
+  ["Araştırma koşuları ve planı", "Yöntemleri, tekrarları ve sınırları belirle."],
+  ["Modeller ve hakem", "Ajan modellerini seç. Değerlendirme yöntemini belirle."],
+  ["Pilot", "Planı doğrula ve sabitle. Küçük bir deneme yap, kanıtları topla."],
+  ["Kalibrasyon", "Pilot kanıtlarını ve öneriyi incele. Gerekçeli kararını kaydet."],
+  ["Ana koşu", "Onaylanan planı ayrı bir çalıştırma onayıyla uygula."],
+  ["Değerlendirme, rapor ve nihai sonuç", "Kanıtları değerlendir, raporu üret ve nihai sonucu incele."],
+]
+function pilotVolume(p) {
+  const arms = p.pilot_scope === "standard" ? 1 : p.arms.length
+  return p.task_ids.length * p.profiles.length * arms * p.pilot_repeats
+}
+
+function save(name, data) {
+  const a = document.createElement("a")
+  a.href = URL.createObjectURL(new Blob([data], { type: "text/plain;charset=utf-8" }))
+  a.download = name
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+}
+const simulations={"fresh": [{"label": "mid", "draws": 1000, "old": [300, 0, 700], "current": [417, 0, 583]}, {"label": "reverse", "draws": 1000, "old": [397, 0, 603], "current": [540, 0, 460]}, {"label": "paired", "draws": 1000, "old": [185, 0, 815], "current": [257, 0, 743]}, {"label": "ceiling", "draws": 1000, "old": [389, 0, 611], "current": [440, 0, 560]}, {"label": "near", "draws": 1000, "old": [0, 1, 999], "current": [0, 1, 999]}, {"label": "limit", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "repeat3", "draws": 1000, "old": [832, 0, 168], "current": [832, 0, 168]}, {"label": "similar", "draws": 1000, "old": [1000, 0, 0], "current": [1000, 0, 0]}, {"label": "fast", "draws": 1000, "old": [0, 0, 1000], "current": [1000, 0, 0]}, {"label": "slow", "draws": 1000, "old": [0, 0, 1000], "current": [1000, 0, 0]}, {"label": "same", "draws": 1000, "old": [0, 0, 1000], "current": [1000, 0, 0]}, {"label": "exact", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "cliff", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "windfall", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "break", "draws": 1000, "old": [922, 0, 78], "current": [922, 0, 78]}, {"label": "unknown", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}], "development": [{"label": "rare", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "rare-more", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "rare-reverse", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "rare-equal", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "copies", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "declared", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "edge", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "almost", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "almost-loss", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "small", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "loss", "draws": 2000, "old": [1987, 0, 13], "current": [1987, 0, 13]}, {"label": "guard", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "gain", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "neutral", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "slow", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "rate", "draws": 2000, "old": [578, 0, 1422], "current": [797, 0, 1203]}, {"label": "repeat", "draws": 2000, "old": [1986, 0, 14], "current": [1986, 0, 14]}, {"label": "null-rate", "draws": 2000, "old": [0, 0, 2000], "current": [0, 0, 2000]}, {"label": "boundary-rate", "draws": 2000, "old": [0, 4, 1996], "current": [0, 6, 1994]}, {"label": "rate-loss", "draws": 2000, "old": [1979, 0, 21], "current": [1979, 0, 21]}, {"label": "rare", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "rare-more", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "rare-reverse", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "rare-equal", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "copies", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "declared", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "edge", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "almost", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "almost-loss", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "small", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "loss", "draws": 1000, "old": [986, 0, 14], "current": [986, 0, 14]}, {"label": "guard", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "gain", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "neutral", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "slow", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "rate", "draws": 1000, "old": [293, 0, 707], "current": [409, 0, 591]}, {"label": "repeat", "draws": 1000, "old": [996, 0, 4], "current": [996, 0, 4]}, {"label": "null-rate", "draws": 1000, "old": [0, 0, 1000], "current": [0, 0, 1000]}, {"label": "boundary-rate", "draws": 1000, "old": [0, 0, 1000], "current": [0, 2, 998]}, {"label": "rate-loss", "draws": 1000, "old": [995, 0, 5], "current": [995, 0, 5]}]};
